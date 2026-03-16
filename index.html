@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Ôn Tập Toán Cuối Học Kỳ II</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFF1F2; /* Hồng cực nhạt */
+            color: #1E3A8A;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Icon trang trí nền */
+        .bg-decor {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1; opacity: 0.5;
+        }
+        .bg-icon {
+            position: absolute; font-size: 2.2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 2.5rem;
+            box-shadow: 0 15px 40px rgba(219, 39, 119, 0.15);
+            max-width: 1000px;
+            margin: 2rem auto;
+            border: 8px solid #FBCFE8;
+        }
+
+        .primary-pink { background-color: #DB2777; }
+        .primary-blue { background-color: #1E3A8A; }
+        
+        .question-card {
+            border: 4px solid #FDF2F8;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            padding: 1.8rem;
+            background: #fff;
+        }
+        .correct-border { border-color: #10B981 !important; background-color: #ECFDF5 !important; }
+        .wrong-border { border-color: #EF4444 !important; background-color: #FEF2F2 !important; }
+        
+        .locked { opacity: 0.4; pointer-events: none; filter: grayscale(0.8); }
+        
+        .btn-check {
+            background-color: #DB2777;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #9D174D;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-check:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #9D174D; }
+        .btn-check:active { transform: translateY(2px); box-shadow: 0 0 0 #9D174D; }
+
+        .logo-main {
+            width: 180px;
+            height: auto;
+            margin: 0 auto 20px auto;
+            display: block;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .draggable { cursor: grab; padding: 12px; background: #DB2777; color: white; border-radius: 12px; font-weight: bold; text-align: center; }
+        .dropzone { min-height: 60px; border: 2px dashed #F9A8D4; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #FFF1F2; }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop { animation: pop 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="bg-decor">
+        <span class="bg-icon" style="top: 5%; left: 8%;">⭐</span>
+        <span class="bg-icon" style="top: 15%; right: 10%; animation-delay: 1s;">💖</span>
+        <span class="bg-icon" style="bottom: 10%; left: 5%; animation-delay: 2s;">🎈</span>
+        <span class="bg-icon" style="bottom: 20%; right: 12%; animation-delay: 1.5s;">🌈</span>
+        <span class="bg-icon" style="top: 45%; left: 3%; animation-delay: 3s;">🍭</span>
+        <span class="bg-icon" style="top: 75%; right: 5%; animation-delay: 0.5s;">✨</span>
+        <span class="bg-icon" style="top: 10%; right: 45%; animation-delay: 2.5s;">🎨</span>
+    </div>
+
+    <!-- MÀN HÌNH BẮT ĐẦU -->
+    <div id="welcomeScreen" class="main-card p-10 text-center animate-pop">
+        <img src="image_e57e62.jpg" alt="Logo" class="logo-main" onerror="this.src='https://img.icons8.com/clouds/200/education.png'">
+        
+        <h1 class="text-3xl md:text-5xl font-black text-pink-600 uppercase leading-tight mb-8">
+            Phiếu Ôn Tập<br>
+            <span class="text-blue-900">Cuối Học Kỳ II</span>
+        </h1>
+        
+        <div class="max-w-md mx-auto space-y-6">
+            <div class="text-left bg-white p-6 rounded-3xl border-2 border-pink-100 shadow-inner">
+                <div class="mb-5">
+                    <label class="font-bold text-pink-600 text-sm ml-1 uppercase">Họ và tên học sinh:</label>
+                    <input type="text" id="userName" class="w-full border-b-4 border-pink-200 p-3 text-xl outline-none focus:border-pink-500 bg-transparent font-bold" placeholder="Nhập tên em...">
+                </div>
+                <div>
+                    <label class="font-bold text-pink-600 text-sm ml-1 uppercase">Lớp:</label>
+                    <input type="text" id="userClass" class="w-full border-b-4 border-pink-200 p-3 text-xl outline-none focus:border-pink-500 bg-transparent font-bold" placeholder="Nhập lớp...">
+                </div>
+            </div>
+            
+            <button onclick="startQuiz()" class="w-full primary-blue text-white px-10 py-6 rounded-full text-2xl font-black shadow-2xl hover:scale-105 transition-all transform active:scale-95 border-b-8 border-blue-950 uppercase tracking-widest">
+                Bắt đầu làm bài 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH NỘI DUNG PHIẾU -->
+    <div id="quizContainer" class="hidden max-w-5xl mx-auto space-y-6">
+        <header class="main-card p-5 flex justify-between items-center border-none primary-pink text-white shadow-xl">
+            <div class="flex items-center gap-4">
+                <div class="bg-white p-1 rounded-xl shadow-md">
+                    <img src="image_e57e62.jpg" alt="Logo" class="header-logo" onerror="this.style.display='none'">
+                </div>
+                <h2 class="font-black text-xl hidden sm:block uppercase tracking-tighter italic">Học liệu số tương tác</h2>
+            </div>
+            <div class="text-right">
+                <p class="font-bold text-yellow-200 text-lg" id="displayName"></p>
+                <p class="text-xs opacity-90 font-bold">Toán 5 | 10 Điểm</p>
+            </div>
+        </header>
+
+        <!-- CÂU 1 - TRẮC NGHIỆM CHI TIẾT -->
+        <div class="question-card shadow-sm border-pink-200">
+            <h3 class="text-2xl font-black mb-4 text-pink-600">Câu 1 – TRẮC NGHIỆM (3 điểm)</h3>
+            <p class="mb-6 italic text-gray-500 font-bold">Khoanh vào chữ cái trước đáp án đúng:</p>
+            
+            <div class="space-y-12">
+                <!-- 1.1 -->
+                <div id="q1_1_box" class="sub-q-container p-4 rounded-2xl border-2 border-transparent transition-all">
+                    <p class="font-bold text-lg mb-4">1.1. Số gồm 4 phần trăm, 6 phần nghìn, 7 phần mười nghìn là:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="p-3 border-2 border-pink-50 rounded-xl cursor-pointer hover:bg-pink-50 flex items-center gap-2 font-bold"><input type="radio" name="q1_1" value="A"> A. 467</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl cursor-pointer hover:bg-pink-50 flex items-center gap-2 font-bold"><input type="radio" name="q1_1" value="B"> B. 4670</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl cursor-pointer hover:bg-pink-50 flex items-center gap-2 font-bold"><input type="radio" name="q1_1" value="C"> C. 0,467</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl cursor-pointer hover:bg-pink-50 flex items-center gap-2 font-bold"><input type="radio" name="q1_1" value="D"> D. 0,0467</label>
+                    </div>
+                    <button onclick="checkSubQ('q1_1', 'D', 'q1_1_box', 'q1_2_box')" class="btn-check text-sm">Kiểm tra</button>
+                </div>
+
+                <!-- 1.2 -->
+                <div id="q1_2_box" class="sub-q-container locked p-4 rounded-2xl border-2 border-transparent transition-all">
+                    <p class="font-bold text-lg mb-4">1.2. Phân số ở giữa 1/10 và 2/10 là:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_2" value="A"> A. 15/10</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_2" value="B"> B. 3/10</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_2" value="C"> C. 3/20</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_2" value="D"> D. 15/20</label>
+                    </div>
+                    <button onclick="checkSubQ('q1_2', 'C', 'q1_2_box', 'q1_3_box')" class="btn-check text-sm">Kiểm tra</button>
+                </div>
+
+                <!-- 1.3 -->
+                <div id="q1_3_box" class="sub-q-container locked p-4 rounded-2xl border-2 border-transparent transition-all">
+                    <p class="font-bold text-lg mb-4">1.3. Mua 12 quyển vở hết 24.000 đồng. Mua 30 quyển vở hết:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_3" value="A"> A. 60.000đ</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_3" value="B"> B. 90.000đ</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_3" value="C"> C. 80.000đ</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_3" value="D"> D. 36.000đ</label>
+                    </div>
+                    <button onclick="checkSubQ('q1_3', 'C', 'q1_3_box', 'q1_4_box')" class="btn-check text-sm">Kiểm tra</button>
+                </div>
+
+                <!-- 1.4 -->
+                <div id="q1_4_box" class="sub-q-container locked p-4 rounded-2xl border-2 border-transparent transition-all">
+                    <p class="font-bold text-lg mb-4">1.4. 375 dm³ = …… cm³</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_4" value="A"> A. 3750</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_4" value="B"> B. 375</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_4" value="C"> C. 375000</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_4" value="D"> D. 3,75</label>
+                    </div>
+                    <button onclick="checkSubQ('q1_4', 'C', 'q1_4_box', 'q1_5_box')" class="btn-check text-sm">Kiểm tra</button>
+                </div>
+
+                <!-- 1.5 -->
+                <div id="q1_5_box" class="sub-q-container locked p-4 rounded-2xl border-2 border-transparent transition-all">
+                    <p class="font-bold text-lg mb-4">1.5. Năm 938 thuộc thế kỉ thứ bao nhiêu?</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_5" value="A"> A. 11</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_5" value="B"> B. 10</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_5" value="C"> C. 9</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_5" value="D"> D. 93</label>
+                    </div>
+                    <button onclick="checkSubQ('q1_5', 'C', 'q1_5_box', 'q1_6_box')" class="btn-check text-sm">Kiểm tra</button>
+                </div>
+
+                <!-- 1.6 -->
+                <div id="q1_6_box" class="sub-q-container locked p-4 rounded-2xl border-2 border-transparent transition-all">
+                    <p class="font-bold text-lg mb-4">1.6. Tam giác có đáy 10cm, chiều cao 4cm. Diện tích là:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_6" value="A"> A. 80 cm²</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_6" value="B"> B. 20 cm²</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_6" value="C"> C. 70 cm²</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-xl font-bold"><input type="radio" name="q1_6" value="D"> D. 60 cm²</label>
+                    </div>
+                    <button onclick="checkSubQ('q1_6', 'B', 'q1_6_box', 'q1_7_box')" class="btn-check text-sm">Kiểm tra</button>
+                </div>
+
+                <!-- 1.7 -->
+                <div id="q1_7_box" class="sub-q-container locked p-4 rounded-2xl border-2 border-transparent transition-all">
+                    <p class="font-bold text-lg mb-4">1.7. Lớp 5A có 50 HS, 27 bạn nam. Số HS nữ chiếm bao nhiêu %?</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        <label class="p-3 border-2 border-pink-50 rounded-2xl font-bold"><input type="radio" name="q1_7" value="A"> A. 85,1%</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-2xl font-bold"><input type="radio" name="q1_7" value="B"> B. 64%</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-2xl font-bold"><input type="radio" name="q1_7" value="C"> C. 54%</label>
+                        <label class="p-3 border-2 border-pink-50 rounded-2xl font-bold"><input type="radio" name="q1_7" value="D"> D. 46%</label>
+                    </div>
+                    <button onclick="checkSubQ('q1_7', 'D', 'q1_7_box', 'q2_container')" class="btn-check text-sm">Kiểm tra</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÂU 2 -->
+        <div id="q2_container" class="question-card locked">
+            <h3 class="text-2xl font-black mb-6 text-pink-600">Câu 2 – ĐIỀN KHUYẾT (2 điểm)</h3>
+            <div class="space-y-6 bg-pink-50/50 p-8 rounded-3xl border-2 border-pink-100 shadow-inner mb-6">
+                <p class="text-lg font-bold">a. Chiều cao hình thang: 2,2 : 2 = <input type="text" id="q2_1" class="w-28 border-b-4 border-pink-600 text-center font-black outline-none bg-transparent text-2xl text-pink-600" placeholder="?"> m</p>
+                <p class="text-lg font-bold">b. Diện tích hình thang: (2,2 + 1,8) × 1,1 : 2 = <input type="text" id="q2_2" class="w-28 border-b-4 border-pink-600 text-center font-black outline-none bg-transparent text-2xl text-pink-600" placeholder="?"> m²</p>
+            </div>
+            <button onclick="validateQ2()" class="btn-check">Kiểm tra</button>
+        </div>
+
+        <!-- CÂU 3 -->
+        <div id="q3_container" class="question-card locked">
+            <h3 class="text-2xl font-black mb-6 text-pink-600">Câu 3 – NỐI (2 điểm)</h3>
+            <div class="grid grid-cols-2 gap-8 md:gap-14 mb-8">
+                <div class="space-y-3" id="match-left">
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition shadow-sm text-sm" data-match="A">Tổng 1/10 + 2/10 + ... + 9/10</div>
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition shadow-sm" data-match="B">13,25 : 0,5</div>
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition shadow-sm" data-match="C">13,25 : 0,25</div>
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition shadow-sm" data-match="D">13,25 : 0,125</div>
+                </div>
+                <div class="space-y-3" id="match-right">
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition text-center shadow-sm" data-key="A">4,5</div>
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition text-center shadow-sm" data-key="B">26,5</div>
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition text-center shadow-sm" data-key="C">53</div>
+                    <div class="p-4 border-2 border-pink-100 rounded-2xl cursor-pointer bg-white font-bold hover:border-pink-500 transition text-center shadow-sm" data-key="D">106</div>
+                </div>
+            </div>
+            <button onclick="validateQ3()" class="btn-check">Kiểm tra</button>
+        </div>
+
+        <!-- CÂU 4 -->
+        <div id="q4_container" class="question-card locked">
+            <h3 class="text-2xl font-black mb-6 text-pink-600">Câu 4 – KÉO THẢ (1 điểm)</h3>
+            <div class="flex flex-wrap gap-4 mb-8 p-6 bg-pink-50/50 rounded-3xl border-2 border-pink-100">
+                <div class="draggable shadow-lg border-b-4 border-pink-900" draggable="true" id="drag45" data-val="4,5">4,5</div>
+                <div class="draggable shadow-lg border-b-4 border-pink-900" draggable="true" id="drag265" data-val="26,5">26,5</div>
+                <div class="draggable shadow-lg border-b-4 border-pink-900" draggable="true" id="drag53" data-val="53">53</div>
+                <div class="draggable shadow-lg border-b-4 border-pink-900" draggable="true" id="drag106" data-val="106">106</div>
+            </div>
+            <div class="space-y-4 max-w-2xl mx-auto mb-8">
+                <div class="flex items-center gap-5 p-4 bg-white rounded-2xl border-2 border-pink-50 shadow-sm">
+                    <span class="w-2/3 font-bold">Tổng 1/10 + 2/10 + ... + 9/10</span>
+                    <div class="dropzone w-1/3 h-14" data-target="4,5"></div>
+                </div>
+                <div class="flex items-center gap-5 p-4 bg-white rounded-2xl border-2 border-pink-50 shadow-sm">
+                    <span class="w-2/3 font-bold">13,25 : 0,5</span>
+                    <div class="dropzone w-1/3 h-14" data-target="26,5"></div>
+                </div>
+                <div class="flex items-center gap-5 p-4 bg-white rounded-2xl border-2 border-pink-50 shadow-sm">
+                    <span class="w-2/3 font-bold">13,25 : 0,25</span>
+                    <div class="dropzone w-1/3 h-14" data-target="53"></div>
+                </div>
+                <div class="flex items-center gap-5 p-4 bg-white rounded-2xl border-2 border-pink-50 shadow-sm">
+                    <span class="w-2/3 font-bold">13,25 : 0,125</span>
+                    <div class="dropzone w-1/3 h-14" data-target="106"></div>
+                </div>
+            </div>
+            <button onclick="validateQ4()" class="btn-check">Kiểm tra</button>
+        </div>
+
+        <!-- CÂU 5 -->
+        <div id="q5_container" class="question-card locked">
+            <h3 class="text-2xl font-black mb-6 text-pink-600">Câu 5 – BÀI TOÁN TÌNH HUỐNG (2 điểm)</h3>
+            <div class="bg-pink-100/40 p-8 rounded-3xl border-l-8 border-pink-600 mb-8 shadow-sm">
+                <p class="text-lg font-bold leading-relaxed">Cho hình thang ABCD có đáy lớn CD = 2,2 m; đáy bé AB = 1,8 m; chiều cao bằng nửa đáy lớn.</p>
+                <p class="font-black mt-4 text-pink-700 text-xl">🚀 Yêu cầu: Tính diện tích hình thang.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 bg-white p-8 rounded-3xl border-4 border-pink-50 shadow-md mb-8">
+                <span class="font-black text-2xl text-blue-900 uppercase">Đáp số:</span>
+                <input type="text" id="q5_ans" class="w-40 border-b-4 border-pink-600 text-center text-3xl font-black outline-none bg-transparent text-pink-600" placeholder="...">
+                <span class="font-black text-2xl text-blue-900 uppercase">m²</span>
+            </div>
+            <button onclick="validateQ5()" class="btn-check">Kiểm tra</button>
+        </div>
+
+        <div class="text-center py-14">
+            <button id="btnFinal" onclick="showFinalResult()" class="hidden primary-blue text-white px-20 py-6 rounded-full text-4xl font-black shadow-2xl hover:scale-110 transition border-b-8 border-blue-950 uppercase">Kết thúc bài làm 🏆</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH KẾT QUẢ -->
+    <div id="resultOverlay" class="hidden fixed inset-0 bg-pink-900/50 backdrop-blur-md flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-[3.5rem] p-12 max-w-lg w-full text-center border-8 border-pink-200 animate-pop shadow-2xl">
+            <div class="text-8xl mb-8">✨</div>
+            <h2 class="text-4xl font-black text-pink-600 mb-4 uppercase">KẾT QUẢ</h2>
+            <div id="resultContent" class="space-y-6 text-xl"></div>
+            <button onclick="location.reload()" class="mt-12 primary-blue text-white px-12 py-5 rounded-full font-black text-xl shadow-lg border-b-4 border-blue-950 uppercase">Làm lại</button>
+        </div>
+    </div>
+
+    <script>
+        let correctCount = 0;
+        let score = 0;
+        let activeLeft = null;
+        let connections = {};
+
+        function playSound(type) {
+            const synth = window.speechSynthesis;
+            if (synth.speaking) synth.cancel();
+            const text = type === 'correct' ? "Chính xác! Giỏi lắm!" : "Ồ không! Hãy kiểm tra lại nhé.";
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'vi-VN';
+            utter.pitch = 1.1;
+            synth.speak(utter);
+        }
+
+        function startQuiz() {
+            const name = document.getElementById('userName').value.trim();
+            const classVal = document.getElementById('userClass').value.trim();
+            if (!name || !classVal) {
+                alert("Bạn nhỏ ơi, hãy điền đầy đủ tên và lớp nhé!");
+                return;
+            }
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('displayName').innerText = `${name} - Lớp ${classVal}`;
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Kiểm tra cho từng câu nhỏ ở Câu 1
+        function checkSubQ(qName, correctVal, boxId, nextBoxId) {
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const box = document.getElementById(boxId);
+            
+            if (!selected) {
+                alert("Con hãy chọn đáp án trước nhé!");
+                return;
+            }
+
+            if (selected.value === correctVal) {
+                box.classList.remove('wrong-border');
+                box.classList.add('correct-border');
+                playSound('correct');
+                const next = document.getElementById(nextBoxId);
+                if (next) {
+                    next.classList.remove('locked');
+                    next.scrollIntoView({behavior: 'smooth', block: 'center'});
+                }
+            } else {
+                box.classList.add('wrong-border');
+                playSound('wrong');
+            }
+        }
+
+        function validateQ2() {
+            const ans1 = document.getElementById('q2_1').value.trim().replace(',', '.');
+            const ans2 = document.getElementById('q2_2').value.trim().replace(',', '.');
+            const container = document.getElementById('q2_container');
+            if (ans1 === "1.1" && ans2 === "2.2") {
+                container.classList.remove('wrong-border');
+                container.classList.add('correct-border');
+                playSound('correct');
+                document.getElementById('q3_container').classList.remove('locked');
+                document.getElementById('q3_container').scrollIntoView({behavior: 'smooth', block: 'center'});
+            } else {
+                container.classList.add('wrong-border');
+                playSound('wrong');
+            }
+        }
+
+        document.querySelectorAll('#match-left div').forEach(el => {
+            el.onclick = () => {
+                document.querySelectorAll('#match-left div').forEach(x => x.classList.remove('bg-pink-100', 'border-pink-500'));
+                el.classList.add('bg-pink-100', 'border-pink-500');
+                activeLeft = el;
+            };
+        });
+        document.querySelectorAll('#match-right div').forEach(el => {
+            el.onclick = () => {
+                if (!activeLeft) return;
+                connections[activeLeft.getAttribute('data-match')] = el.getAttribute('data-key');
+                activeLeft.classList.add('bg-pink-50', 'border-pink-400');
+                el.classList.add('bg-pink-50', 'border-pink-400');
+                activeLeft = null;
+            };
+        });
+
+        function validateQ3() {
+            const expected = {A: 'A', B: 'B', C: 'C', D: 'D'};
+            let matches = 0;
+            for (let k in expected) if (connections[k] === expected[k]) matches++;
+            const container = document.getElementById('q3_container');
+            if (matches === 4) {
+                container.classList.remove('wrong-border');
+                container.classList.add('correct-border');
+                playSound('correct');
+                document.getElementById('q4_container').classList.remove('locked');
+                document.getElementById('q4_container').scrollIntoView({behavior: 'smooth', block: 'center'});
+            } else {
+                container.classList.add('wrong-border');
+                playSound('wrong');
+            }
+        }
+
+        document.querySelectorAll('.draggable').forEach(d => {
+            d.ondragstart = (e) => e.dataTransfer.setData('text', e.target.id);
+            d.onclick = () => {
+                document.querySelectorAll('.draggable').forEach(x => x.classList.remove('ring-4', 'ring-blue-400'));
+                d.classList.add('ring-4', 'ring-blue-400');
+                window.selectedDrag = d;
+            };
+        });
+        document.querySelectorAll('.dropzone').forEach(dz => {
+            dz.ondragover = (e) => e.preventDefault();
+            dz.ondrop = (e) => {
+                e.preventDefault();
+                const el = document.getElementById(e.dataTransfer.getData('text'));
+                dz.innerText = el.innerText;
+                dz.setAttribute('data-user', el.getAttribute('data-val'));
+                dz.classList.add('bg-pink-50', 'text-pink-600', 'font-black');
+            };
+            dz.onclick = () => {
+                if(window.selectedDrag) {
+                    dz.innerText = window.selectedDrag.innerText;
+                    dz.setAttribute('data-user', window.selectedDrag.getAttribute('data-val'));
+                    dz.classList.add('bg-pink-50', 'text-pink-600', 'font-black');
+                    window.selectedDrag.classList.remove('ring-4', 'ring-blue-400');
+                    window.selectedDrag = null;
+                }
+            };
+        });
+
+        function validateQ4() {
+            let matches = 0;
+            document.querySelectorAll('.dropzone').forEach(dz => {
+                if (dz.getAttribute('data-target') === dz.getAttribute('data-user')) matches++;
+            });
+            const container = document.getElementById('q4_container');
+            if (matches === 4) {
+                container.classList.remove('wrong-border');
+                container.classList.add('correct-border');
+                playSound('correct');
+                document.getElementById('q5_container').classList.remove('locked');
+                document.getElementById('q5_container').scrollIntoView({behavior: 'smooth', block: 'center'});
+            } else {
+                container.classList.add('wrong-border');
+                playSound('wrong');
+            }
+        }
+
+        function validateQ5() {
+            const container = document.getElementById('q5_container');
+            if (document.getElementById('q5_ans').value.trim().replace(',', '.') === "2.2") {
+                container.classList.remove('wrong-border');
+                container.classList.add('correct-border');
+                playSound('correct');
+                document.getElementById('btnFinal').classList.remove('hidden');
+                document.getElementById('btnFinal').scrollIntoView({behavior: 'smooth'});
+            } else {
+                container.classList.add('wrong-border');
+                playSound('wrong');
+            }
+        }
+
+        function showFinalResult() {
+            const overlay = document.getElementById('resultOverlay');
+            const content = document.getElementById('resultContent');
+            const name = document.getElementById('userName').value;
+            // Tính điểm tổng (mặc định 10 nếu tới được đây vì cơ chế sai phải làm lại)
+            let totalScore = 10;
+            let rank = "XUẤT SẮC 🏅";
+            
+            content.innerHTML = `
+                <p class='text-2xl font-bold text-blue-900'>Học sinh: ${name}</p>
+                <div class='py-8 my-6 bg-pink-50 rounded-3xl border-2 border-pink-100'>
+                    <p class='text-6xl font-black text-pink-600'>10 / 10</p>
+                    <p class='text-sm font-bold text-gray-400 mt-2 uppercase'>Điểm số</p>
+                </div>
+                <p class='text-4xl font-black text-blue-900 tracking-tighter'>${rank}</p>
+            `;
+            overlay.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
